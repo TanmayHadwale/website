@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelix: Library Website Redesign Project</title>
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0f172a; /* Deep Blue */
+            --secondary: #3b82f6; /* Bright Blue */
+            --accent: #f59e0b; /* Gold/Amber */
+            --text-dark: #1e293b;
+            --text-light: #f8fafc;
+            --bg-light: #ffffff;
+            --bg-gray: #f1f5f9;
+            --success: #10b981;
+            --danger: #ef4444;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i { color: var(--secondary); }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--secondary); }
+
+        .cta-btn {
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        /* --- Hero Section --- */
+        header {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            overflow: hidden;
+            padding: 0 1rem;
+        }
+
+        /* Hero Background Animation */
+        .hero-bg-icon {
+            position: absolute;
+            opacity: 0.05;
+            font-size: 10rem;
+            color: var(--primary);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-bg-icon:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .hero-bg-icon:nth-child(2) { bottom: 20%; right: 10%; animation-delay: 2s; }
+        .hero-bg-icon:nth-child(3) { top: 40%; right: 25%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .tag {
+            background-color: #dbeafe;
+            color: var(--secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #64748b;
+            margin-bottom: 2rem;
+        }
+
+        /* --- Scroll Animations Class --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Section Styling --- */
+        section {
+            padding: 5rem 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title .divider {
+            width: 60px;
+            height: 4px;
+            background-color: var(--secondary);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* --- Problem & Solution (Interactive Tabs) --- */
+        .comparison-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8fafc;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1.5rem;
+            border: none;
+            background: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            color: #64748b;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: white;
+        }
+
+        .tab-btn.problem-btn.active { border-bottom-color: var(--danger); color: var(--danger); }
+        .tab-btn.solution-btn.active { border-bottom-color: var(--success); color: var(--success); }
+
+        .tab-content {
+            padding: 3rem;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+
+        .list-group li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+
+        .list-group i {
+            margin-right: 15px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .problem-list i { color: var(--danger); }
+        .solution-list i { color: var(--success); }
+
+        .visual-card {
+            background: var(--bg-gray);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        /* --- Features Grid --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border: 1px solid transparent;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px rgba(0,0,0,0.1);
+            border-color: var(--secondary);
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background-color: #eff6ff;
+            color: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 1.5rem;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .icon-box {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        /* --- Tech Stack --- */
+        .tech-section {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .tech-section h2 { color: white; }
+        .tech-section .divider { background-color: var(--accent); }
+
+        .tech-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .tech-pill {
+            background: rgba(255,255,255,0.1);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .tech-pill:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        /* --- Interactive Demo Section --- */
+        .demo-section {
+            background-color: var(--bg-gray);
+            text-align: center;
+        }
+
+        .search-interface {
+            background: white;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-bar input:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .search-bar button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-bar button:hover { background: var(--primary); }
+
+        .results-area {
+            text-align: left;
+            min-height: 200px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #f1f5f9;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .result-info h4 { font-size: 1rem; margin-bottom: 0.2rem; font-family: 'Inter', sans-serif;}
+        .result-info span { font-size: 0.85rem; color: #64748b; }
+
+        .availability-badge {
+            font-size: 0.8rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .available { background: #dcfce7; color: #166534; }
+        .unavailable { background: #fee2e2; color: #991b1b; }
+
+        .action-btn {
+            background: transparent;
+            border: 1px solid #e2e8f0;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: var(--transition);
+        }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* --- Outcomes --- */
+        .outcomes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 3.5rem;
+            color: var(--secondary);
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Toast Notification --- */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--primary);
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 2000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 10%;
+            text-align: center;
+        }
+
+        footer p { opacity: 0.7; margin-top: 1rem; }
+
+        /* --- Keyframes --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            .tab-content.active { grid-template-columns: 1fr; }
+            .nav-links { display: none; } /* Simplified for demo */
+            .hero-bg-icon { font-size: 5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <i class="fa-solid fa-book-open-reader"></i> Library
+        </div>
+        <div class="nav-links">
+            <a href="#problem-solution">Challenges</a>
+            <a href="#features">Features</a>
+            <a href="#tech-stack">Tech Stack</a>
+            <a href="#demo">Demo</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header>
+        <i class="fa-solid fa-book hero-bg-icon"></i>
+        <i class="fa-solid fa-magnifying-glass hero-bg-icon"></i>
+        <i class="fa-solid fa-graduation-cap hero-bg-icon"></i>
+        
+        <div class="hero-content">
+            <span class="tag">Web Development Project</span>
+            <h1>Library Website Redesign</h1>
+            <p>Transforming the academic experience with a modern, responsive, and efficient digital library platform.</p>
+            <button class="cta-btn" onclick="document.getElementById('problem-solution').scrollIntoView({behavior: 'smooth'})">
+                Explore the Solution <i class="fa-solid fa-arrow-down"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Problem & Solution Section -->
+    <section id="problem-solution">
+        <div class="section-title reveal">
+            <h2>The Challenge & The Fix</h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="comparison-container reveal">
+            <div class="tabs">
+                <button class="tab-btn problem-btn active" onclick="openTab(event, 'problem')">Current Issues</button>
+                <button class="tab-btn solution-btn" onclick="openTab(event, 'solution')">Our Solution</button>
+            </div>
+
+            <!-- Problem Tab -->
+            <div id="problem" class="tab-content active">
+                <div class="text-content">
+                    <h3>Why Change is Needed</h3>
+                    <p style="margin-bottom: 1.5rem; color: #64748b;">The existing interface is causing a significant decline in user engagement and resource accessibility.</p>
+                    <ul class="list-group problem-list">
+                        <li><i class="fa-solid fa-triangle-exclamation"></i> Outdated and clunky interface</li>
+                        <li><i class="fa-solid fa-triangle-exclamation"></i> Slow, inefficient search functionality</li>
+                        <li><i class="fa-solid fa-triangle-exclamation"></i> 40% user drop-off rate</li>
+                        <li><i class="fa-solid fa-triangle-exclamation"></i> Difficulty locating resources</li>
+                    </ul>
+                </div>
+                <div class="visual-card">
+                    <i class="fa-regular fa-face-frown" style="font-size: 5rem; color: #cbd5e1; margin-bottom: 1rem;"></i>
+                    <h4 style="color: var(--danger);">Negative User Perception</h4>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">"I can never find the books I need."</p>
+                </div>
+            </div>
+
+            <!-- Solution Tab -->
+            <div id="solution" class="tab-content">
+                <div class="text-content">
+                    <h3>The Intelix Approach</h3>
+                    <p style="margin-bottom: 1.5rem; color: #64748b;">We propose a complete overhaul focused on speed, accessibility, and user satisfaction.</p>
+                    <ul class="list-group solution-list">
+                        <li><i class="fa-solid fa-check"></i> Modern, clean UI/UX design</li>
+                        <li><i class="fa-solid fa-check"></i> Optimized search engine with smart filters</li>
+                        <li><i class="fa-solid fa-check"></i> Mobile-friendly & responsive layout</li>
+                        <li><i class="fa-solid fa-check"></i> Real-time book availability dashboard</li>
+                    </ul>
+                </div>
+                <div class="visual-card">
+                    <i class="fa-regular fa-face-smile-beam" style="font-size: 5rem; color: var(--success); margin-bottom: 1rem;"></i>
+                    <h4 style="color: var(--success);">Enhanced Experience</h4>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">"Found my book and reserved it in seconds!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" style="background-color: #f8fafc;">
+        <div class="section-title reveal">
+            <h2>Key Features</h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="features-grid reveal">
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-filter"></i></div>
+                <h4>Advanced Search</h4>
+                <p>Smart filters allowing users to find resources by author, genre, year, or availability instantly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-bolt"></i></div>
+                <h4>Real-time Status</h4>
+                <p>Live updates on book availability, reservation queues, and due dates.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-user-shield"></i></div>
+                <h4>User Dashboard</h4>
+                <p>Personalized area for students to track borrowed books, fines, and reading history.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-mobile-screen"></i></div>
+                <h4>Mobile First</h4>
+                <p>Fully responsive design ensuring the library is accessible on phones, tablets, and desktops.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section id="tech-stack" class="tech-section reveal">
+        <div class="section-title">
+            <h2>Technology Stack</h2>
+            <div class="divider"></div>
+            <p style="margin-top: 1rem; opacity: 0.8;">Robust, scalable, and industry-standard technologies.</p>
+        </div>
+
+        <div class="tech-container">
+            <div class="tech-pill"><i class="fa-brands fa-react"></i> React</div>
+            <div class="tech-pill"><i class="fa-brands fa-js"></i> JavaScript</div>
+            <div class="tech-pill"><i class="fa-brands fa-node"></i> Node.js</div>
+            <div class="tech-pill"><i class="fa-brands fa-python"></i> Django</div>
+            <div class="tech-pill"><i class="fa-solid fa-database"></i> MySQL / MongoDB</div>
+            <div class="tech-pill"><i class="fa-solid fa-cloud"></i> Cloud Hosting</div>
+        </div>
+    </section>
+
+    <!-- Interactive Demo -->
+    <section id="demo" class="demo-section reveal">
+        <div class="section-title">
+            <h2>Experience the Difference</h2>
+            <div class="divider"></div>
+            <p style="margin-top: 1rem;">Try our optimized search engine simulation.</p>
+        </div>
+
+        <div class="search-interface">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for books (e.g., 'Design', 'Python', 'History')..." onkeyup="filterBooks()">
+                <button onclick="filterBooks()"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            
+            <div id="resultsArea" class="results-area">
+                <!-- Results will be injected here via JS -->
+                <p style="text-align: center; color: #94a3b8; padding-top: 1rem;">Type to see real-time results...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expected Outcomes -->
+    <section id="outcomes">
+        <div class="section-title reveal">
+            <h2>Expected Outcomes</h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="outcomes-grid reveal">
+            <div class="stat-card">
+                <h3 class="counter" data-target="30">20-30</h3>
+                <span>% Reduction in Drop-off</span>
+            </div>
+            <div class="stat-card">
+                <h3 class="counter" data-target="100">100</h3>
+                <span>% Mobile Responsive</span>
+            </div>
+            <div class="stat-card">
+                <h3 class="counter" data-target="5">5</h3>
+                <span>x Faster Search Speed</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="logo" style="justify-content: center; color: white; margin-bottom: 1rem;">
+            <i class="fa-solid fa-book-open-reader"></i> Library
+        </div>
+        <h3>Ready to modernize the library?</h3>
+        <p>&copy; All rights reserved.</p>
+    </footer>
+
+    <!-- Toast Notification Element -->
+    <div id="toast"><i class="fa-solid fa-circle-check"></i> <span id="toast-msg">Message</span></div>
+
+    <script>
+        // --- 1. Tab Switching Logic ---
+        function openTab(evt, tabName) {
+            // Hide all tab content
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+
+            // Remove active class from all buttons
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+
+            // Show current tab and add active class to button
+            document.getElementById(tabName).style.display = "grid"; // Restore grid layout
+            setTimeout(() => {
+                document.getElementById(tabName).classList.add("active");
+            }, 10); // Small delay to allow display:grid to apply before opacity transition
+            evt.currentTarget.className += " active";
+        }
+
+        // --- 2. Scroll Animation Observer ---
+        const observerOptions = {
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Trigger counter animation if it's the outcomes section
+                    if(entry.target.id === 'outcomes' || entry.target.classList.contains('stat-card')) {
+                        startCounters();
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // --- 3. Number Counter Animation ---
+        let countersStarted = false;
+        function startCounters() {
+            if(countersStarted) return;
+            countersStarted = true;
+            
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const increment = target / 50;
+                
+                const updateCounter = () => {
+                    const c = +counter.innerText;
+                    if(c < target) {
+                        counter.innerText = Math.ceil(c + increment);
+                        setTimeout(updateCounter, 30);
+                    } else {
+                        counter.innerText = target;
+                        // Add '+' or '%' if needed based on context
+                        if(target === 30 || target === 100) counter.innerText += '%';
+                        if(target === 5) counter.innerText += 'x';
+                    }
+                };
+                updateCounter();
+            });
+        }
+
+        // --- 4. Interactive Search Simulation ---
+        const mockBooks = [
+            { title: "Modern UI/UX Design", author: "Alan Cooper", available: true },
+            { title: "Learning Python", author: "Mark Lutz", available: true },
+            { title: "The Art of History", author: "E.H. Carr", available: false },
+            { title: "Web Development Bootcamp", author: "Colt Steele", available: true },
+            { title: "Data Structures in C++", author: "Bjarne Stroustrup", available: false },
+            { title: "Library Science 101", author: "Melvil Dewey", available: true }
+        ];
+
+        function filterBooks() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const resultsArea = document.getElementById('resultsArea');
+            resultsArea.innerHTML = '';
+
+            const filtered = mockBooks.filter(book => 
+                book.title.toLowerCase().includes(input) || 
+                book.author.toLowerCase().includes(input)
+            );
+
+            if (input === '') {
+                resultsArea.innerHTML = '<p style="text-align: center; color: #94a3b8; padding-top: 1rem;">Type to see real-time results...</p>';
+                return;
+            }
+
+            if (filtered.length === 0) {
+                resultsArea.innerHTML = '<p style="text-align: center; color: #ef4444; padding-top: 1rem;">No books found.</p>';
+                return;
+            }
+
+            filtered.forEach(book => {
+                const statusClass = book.available ? 'available' : 'unavailable';
+                const statusText = book.available ? 'Available' : 'Checked Out';
+                const action = book.available ? 'Reserve' : 'Queue';
+
+                const itemHTML = `
+                    <div class="result-item">
+                        <div class="result-info">
+                            <h4>${book.title}</h4>
+                            <span>by ${book.author}</span>
+                        </div>
+                        <div style="display:flex; align-items:center;">
+                            <span class="availability-badge ${statusClass}">${statusText}</span>
+                            <button class="action-btn" onclick="showToast('${action} action for: ${book.title}')">${action}</button>
+                        </div>
+                    </div>
+                `;
+                resultsArea.innerHTML += itemHTML;
+            });
+        }
+
+        // --- 5. Toast Notification ---
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            const msgSpan = document.getElementById("toast-msg");
+            msgSpan.innerText = message;
+            toast.className = "show";
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+
+        function scrollToBottom() {
+            document.getElementById('contact').scrollIntoView({behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>
